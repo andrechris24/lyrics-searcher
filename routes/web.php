@@ -10,7 +10,6 @@ use App\Http\Controllers\SingleController;
 use App\Http\Controllers\LocalController;
 use App\Http\Controllers\DeezerController;
 use App\Http\Controllers\SpotifyController;
-// use App\Http\Controllers\AmazonController;
 use App\Http\Controllers\YoutubeController;
 use App\Http\Controllers\AppleController;
 use App\Http\Controllers\MegalobizController;
@@ -133,14 +132,6 @@ Route::prefix('lrcred')->name('lrcred.')->group(function () {
 // 	Route::view('/', 'youtube.search')->name('index');
 // 	Route::controller(YoutubeController::class)->name('search')->group(function () {
 // 		Route::get('results', 'search');
-// 		Route::get('{id}', 'get')->name('.get');
-// 	});
-// });
-// Route::prefix('amazon')->name('amazon.')->group(function () {
-// 	Route::view('/', 'amazon.search')->name('index');
-// 	Route::controller(AmazonController::class)->name('search')->group(function () {
-// 		Route::get('results', 'search');
-// 		Route::get('download', 'download');
 // 		Route::get('{id}', 'get')->name('.get');
 // 	});
 // });

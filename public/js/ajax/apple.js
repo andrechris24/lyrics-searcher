@@ -2,15 +2,14 @@
 let syncedLyricContents,
 	sylLyricContent,
 	plainLyricContent,
-	// duetsylLyricContent,
 	multisylLyricContent,
 	ttmlContent,
-	fileName;
+	fileName,
+	sourceName;
 const lyricsModal = document.getElementById("modalLyrics"),
 	plainLyricDL = document.getElementById("dl-plain"),
 	syncedLyricDL = document.getElementById("dl-synced"),
 	sylLyricDL = document.getElementById("dl-syllyric"),
-	// duetsylLyricDL = document.getElementById("dl-duetsyllyric"),
 	multiSylLyricDL = document.getElementById("dl-multisyllyric"),
 	ttmlDL = document.getElementById("dl-ttml"),
 	previewModal = document.getElementById("modalPreviewSong"),
@@ -34,18 +33,19 @@ if (lyricsModal) {
 		$("#song-artist").text(artistName);
 		switch (source) {
 			case 'lyrically':
-				$("#lyric-source").text('Lyrically');
+				sourceName = 'Lyrically';
 				break;
 			case 'paxsenix':
-				$("#lyric-source").text('Paxsenix');
+				sourceName = 'Paxsenix';
 				break;
 			case 'zarz':
-				$("#lyric-source").text('Zarz LRC API');
+				sourceName = 'Zarz LRC API';
 				break;
 			default:
-				$("#lyric-source").text('Unknown');
+				sourceName = null;
 				break;
 		}
+		$("#lyric-source").text(sourceName);
 
 		// Set file name and contents on save
 		fileName = `${artistName} - ${songName}`;
@@ -73,23 +73,19 @@ if (lyricsModal) {
 					$("#save-btn").prop('disabled', false);
 					if (data.synced !== null && data.synced !== "") {
 						$("#dl-synced").removeClass("disabled");
-						syncedLyricContents = `${metaLyric}${data.synced}`;
+						syncedLyricContents = `${metaLyric}${!data.synced.includes('[by:') ? `[by:Apple Music (${sourceName})]\n` : ''}${data.synced}`;
 					} else {
 						$("#dl-synced").addClass("disabled");
 						syncedLyricContents = "";
 					}
 					if (data.type === "Syllable") {
 						$("#dl-syllyric").removeClass("disabled");
-						sylLyricContent = `${metaLyric}${data.syllable}`;
-						// $("#dl-duetsyllyric").removeClass("disabled");
-						// duetsylLyricContent = `${metaLyric}${data.duetsyl}`;
+						sylLyricContent = `${metaLyric}[by:Apple Music (${sourceName})]\n${data.syllable}`;
 						$("#dl-multisyllyric").removeClass("disabled");
-						multisylLyricContent = `${metaLyric}${data.multisyl}`;
+						multisylLyricContent = `${metaLyric}[by:Apple Music (${sourceName})]\n${data.multisyl}`;
 					} else {
 						sylLyricContent = "";
 						$("#dl-syllyric").addClass("disabled");
-						// duetsylLyricContent="";
-						// $("#dl-duetsyllyric").addClass("disabled");
 						multisylLyricContent = "";
 						$("#dl-multisyllyric").addClass("disabled");
 					}
@@ -108,7 +104,7 @@ if (lyricsModal) {
 					console.error(e);
 					toast.fire({
 						icon: "error",
-						text: "Script error detected while fetching lyric. Please contact site oowner."
+						text: "Script error detected while fetching lyric. Please contact site owner."
 					});
 				}
 			},
@@ -220,10 +216,6 @@ sylLyricDL.onclick = function (e) {
 	e.preventDefault();
 	blobDL(sylLyricContent, `${fileName}.lrc`);
 };
-// duetsylLyricDL.onclick = function (e) {
-// 	e.preventDefault();
-// 	blobDL(duetsylLyricContent, `${fileName}.lrc`);
-// };
 multiSylLyricDL.onclick = function (e) {
 	e.preventDefault();
 	blobDL(multisylLyricContent, `${fileName}.lrc`);

@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Client\{ConnectionException, RequestException};
-use Illuminate\Support\Facades\{Log, Session, Request};
+use Illuminate\Support\Facades\{Log, Session};
 use Illuminate\Support\Str;
 use JsonException;
 
@@ -414,13 +414,10 @@ abstract class Controller
 			default => 'Zarz LRC'
 		};
 		if (get_class($e) === RequestException::class) {
-			// Log::warning(
-			// 	'Request failed for ' . $e->response->effectiveUri() . ' (User Agent: ' . Request::userAgent() . ')'
-			// );
 			$json = $e->response->json();
 			if (!$json) $reqerr = "$provider API Error {$e->response->status()}";
 			else
-				$reqerr = $json['message'] ?? $json['error'] ?? $json['detail'] ?? "$provider API Error {$e->response->status()}";
+				$reqerr = $json['message'] ?? $json['detail'] ?? $json['error']['message'] ?? "$provider API Error {$e->response->status()}";
 		}
 		Log::error($e);
 		return match (get_class($e)) {

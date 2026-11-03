@@ -72,11 +72,13 @@ class MusixmatchController extends Controller
 				->withHeaders(self::MX_HEADER)->get(self::$url . 'track.search', $query)
 				->json(null, null, JSON_THROW_ON_ERROR);
 			$header = $r['message']['header'];
-			abort_if(
-				$header['status_code'] !== 200,
-				$header['status_code'],
-				'Error loading results: ' . parent::getMXerror($header)
-			);
+			if ($header['status_code'] !== 200) {
+				Log::error('Musixmatch response failed: ', $r);
+				abort(
+					$header['status_code'],
+					'Error loading results: ' . parent::getMXerror($header)
+				);
+			}
 			$data = $r['message']['body']['track_list'];
 			return response()->json(
 				['html' => view('musixmatch.list', compact('data', 'header'))->render()]
@@ -105,11 +107,13 @@ class MusixmatchController extends Controller
 				->withHeaders(self::MX_HEADER)->get(self::$url . 'track.search', $query)
 				->json(null, null, JSON_THROW_ON_ERROR);
 			$header = $r['message']['header'];
-			abort_if(
-				$header['status_code'] !== 200,
-				$header['status_code'],
-				'Error loading results: ' . parent::getMXerror($header)
-			);
+			if ($header['status_code'] !== 200) {
+				Log::error('Musixmatch response failed: ', $r);
+				abort(
+					$header['status_code'],
+					'Error loading results: ' . parent::getMXerror($header)
+				);
+			}
 			$data = $r['message']['body']['track_list'];
 			return response()->json([
 				'html' => view('musixmatch.list', compact('data', 'header'))->render()
@@ -148,11 +152,13 @@ class MusixmatchController extends Controller
 				->withHeaders(self::MX_HEADER)->get(self::$url . 'chart.tracks.get', $query)
 				->json(null, null, JSON_THROW_ON_ERROR);
 			$header = $r['message']['header'];
-			abort_if(
-				$header['status_code'] !== 200,
-				$header['status_code'],
-				'Error loading charts: ' . parent::getMXerror($header)
-			);
+			if ($header['status_code'] !== 200) {
+				Log::error('Musixmatch response failed: ', $r);
+				abort(
+					$header['status_code'],
+					'Error loading results: ' . parent::getMXerror($header)
+				);
+			}
 			$data = $r['message']['body']['track_list'];
 			return response()->json([
 				'html' => view('musixmatch.list', compact('data', 'header', 'country', 'typeName'))->render()
@@ -179,25 +185,27 @@ class MusixmatchController extends Controller
 				->get(self::$url . 'track.' . $type . '.get', $query)
 				->json(null, null, JSON_THROW_ON_ERROR);
 			$header = $r['message']['header'];
-			abort_if(
-				$header['status_code'] !== 200,
-				$header['status_code'],
-				'Error retrieving lyric: ' . parent::getMXerror($header)
-			);
+			if ($header['status_code'] !== 200) {
+				Log::error('Musixmatch response failed: ', $r);
+				abort(
+					$header['status_code'],
+					'Error loading results: ' . parent::getMXerror($header)
+				);
+			}
 			$data = $r['message']['body'][$type];
 			abort_if($data['restricted'] === true, 403, 'Lyric for this song is restricted');
 			if ($type === 'subtitle') {
 				abort_if(
 					$data['subtitle_id'] === parent::brokenMXResult['subtitle_id'] &&
 						Str::contains($data['subtitle_body'], parent::brokenMXResult['lyric'], true),
-					500,
+					418,
 					'Broken lyrics detected, download aborted.'
 				);
 			} else if ($type === 'lyrics') {
 				abort_if(
 					$data['lyrics_id'] === parent::brokenMXResult['lyric_id'] &&
 						Str::contains($data['lyrics_body'], parent::brokenMXResult['lyric'], true),
-					500,
+					418,
 					'Broken lyrics detected, download aborted.'
 				);
 			}
@@ -238,6 +246,10 @@ class MusixmatchController extends Controller
 					) : '[' . parent::formatTime($line['ts']) . ']';
 			}
 			foreach ($line['l'] as $word) {
+				if ($word['c'] === ' ') {
+					$richsync .= ' ';
+					continue;
+				}
 				$richsync .= sprintf(
 					"<%s>%s",
 					parent::formatTime($line['ts'] + $word['o']),

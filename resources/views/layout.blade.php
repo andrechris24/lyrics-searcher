@@ -9,10 +9,7 @@
 		<title>@yield('title') | {{ env('APP_NAME') }}</title>
 
 		<!-- CoreUI CSS -->
-		<link href="https://cdn.jsdelivr.net/npm/@coreui/coreui@5.9.0/dist/css/coreui.min.css"
-			rel="stylesheet"
-			integrity="sha384-9DZ6o3pJWcTwBR8W196XizUEf2kNMD35tkeyWqOB0yzml+nZrEe/13PMCpAIrT4r"
-			crossorigin="anonymous">
+		<link href="https://cdn.jsdelivr.net/npm/@coreui/coreui@5.9.1/dist/css/coreui.min.css" rel="stylesheet" integrity="sha384-hLBsN3gpx96kCbLUCbANpmr8cdCNM1sH85tJfeZT61uxTNIvelafstACefvdVnuP" crossorigin="anonymous">
 
 		<!-- FontAwesome -->
 		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
@@ -170,17 +167,6 @@
 										Apple Music
 									</a>
 								</li>
-								{{-- <li>
-									<a @class([
-										'dropdown-item',
-										'active' => request()->routeIs('amazon.*'),
-										'disabled' => empty(env('PAXSENIX_TOKEN'))
-									]) href="{{ route('amazon.index') }}"
-										aria-disabled="{{ empty(env('PAXSENIX_TOKEN')) }}"
-										@if (request()->routeIs('amazon.*')) aria-current="page" @endif >
-										Amazon Music
-									</a>
-								</li> --}}
 								<li>
 									<a @class(['dropdown-item','active' => request()->routeIs('lrcred.*')])
 										href="{{ route('lrcred.index') }}"
@@ -341,10 +327,7 @@
 				<a href="https://coreui.io">CoreUI</a>
 			</div>
 		</footer>  --}}
-		<script
-			src="https://cdn.jsdelivr.net/npm/@coreui/coreui@5.9.0/dist/js/coreui.bundle.min.js"
-			integrity="sha384-FTek6QoTuxz6Bb078pS0kYQ0qH2LZVB5LWwZl8944mluH+TCk0q3OP4PqA+dHJRl"
-			crossorigin="anonymous"></script>
+		<script src="https://cdn.jsdelivr.net/npm/@coreui/coreui@5.9.1/dist/js/coreui.bundle.min.js" integrity="sha384-yW+X2pqDqevsUW8M2p1APhb8cm2i5jneCZe2pkEvKVATzd6517WyXz6ElE46++OE" crossorigin="anonymous"></script>
 		<script src="https://code.jquery.com/jquery-4.0.0.min.js"
 			integrity="sha256-OaVG6prZf4v69dPg6PhVattBXkcOWQB62pdZ3ORyrao="
 			crossorigin="anonymous"></script>

@@ -28,13 +28,15 @@ class SingleController extends Controller
 						->withHeaders(parent::APP_HEADER)
 						->get('https://lrclib.net/api/get', $param);
 					$r = $response->json(null, null, JSON_THROW_ON_ERROR);
-					abort_if(
-						$response->failed(),
-						$response->status(),
-						array_key_exists('message', $r)
-							? $r['message']
-							: "LRCLib HTTP Error {$response->status()}"
-					);
+					if ($response->failed()) {
+						Log::error('LRCLib response failed: ', $r);
+						abort(
+							$response->status(),
+							array_key_exists('message', $r)
+								? $r['message']
+								: "LRCLib HTTP Error {$response->status()}"
+						);
+					}
 					return response()->json([
 						'title' => $r['trackName'],
 						'artist' => $r['artistName'],
@@ -59,18 +61,16 @@ class SingleController extends Controller
 						->get(MusixmatchController::MX_MACRO_URL, $query)
 						->json(null, null, JSON_THROW_ON_ERROR);
 					$header = $r['message']['header'];
-					abort_if(
-						$header['status_code'] !== 200,
-						$header['status_code'],
-						parent::getMXerror($header)
-					);
+					if ($header['status_code'] !== 200) {
+						Log::error('Musixmatch response failed: ', $r);
+						abort($header['status_code'], parent::getMXerror($header));
+					}
 					$data = $r['message']['body']['macro_calls'];
 					$tmHeader = $data['matcher.track.get']['message']['header'];
-					abort_if(
-						$tmHeader['status_code'] !== 200,
-						$tmHeader['status_code'],
-						parent::getMXDBerror($tmHeader)
-					);
+					if ($tmHeader['status_code'] !== 200) {
+						Log::error('Musixmatch response failed: ', $r);
+						abort($tmHeader['status_code'], parent::getMXDBerror($tmHeader));
+					}
 					$tmBody = $data['matcher.track.get']['message']['body']['track'];
 					$duration = $tmBody['track_length'] ?? 0;
 					abort_if(
@@ -103,7 +103,7 @@ class SingleController extends Controller
 							strcasecmp($tmBody['track_share_url'], parent::brokenMXResult['link']) === 0 &&
 							$tmBody['commontrack_id'] === parent::brokenMXResult['track_id'] &&
 							Str::contains($plainBody['lyrics_body'], parent::brokenMXResult['lyric'], true)),
-						500,
+						418,
 						'Broken result found, Muisxmatch lyric fetching aborted.'
 					);
 					if ($tmBody['instrumental'] === 0) $plainText = $plainBody['lyrics_body'];

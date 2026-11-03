@@ -86,13 +86,6 @@
 								Syllable
 							</a>
 						</li>
-						{{-- <li>
-							<a class="dropdown-item" href="#" id="dl-duetsyllyric"
-								data-coreui-toggle="tooltip"
-								data-coreui-title="Not all players supports Syllable lyrics, use with compatible players like Gramophone (Android) or AMLL Player (Windows, Linux, macOS)">
-								Duet Syllable
-							</a>
-						</li> --}}
 						<li>
 							<a class="dropdown-item" href="#" id="dl-multisyllyric"
 								data-coreui-toggle="tooltip"

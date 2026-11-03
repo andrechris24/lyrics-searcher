@@ -119,7 +119,6 @@ class AppleController extends Controller
 					'Oops, something went wrong while downloading song. Please try again later.'
 				);
 			}
-			// Log::debug($r);
 			return response()->json($r);
 		} catch (ConnectionException | RequestException | JsonException $e) {
 			abort(
@@ -153,13 +152,15 @@ class AppleController extends Controller
 					$body .= '[' . parent::formatTime($line['timestamp'], true) . "]{$line['agent']}: ";
 				else $body .= '[' . parent::formatTime($line['timestamp'], true) . ']';
 			}
-			foreach ($line['text'] as $syl) {
+			$sylCount = count($line['text']);
+			foreach ($line['text'] as $sylIdx => $syl) {
 				$part = sprintf(
 					"<%s>%s",
 					parent::formatTime($syl['timestamp'], true),
 					$syl['text']
 				);
-				if ($syl['part'] === false)
+				if ($syl['part'] === false && $sylIdx < ($sylCount - 1)) $part .= ' ';
+				else if ($sylIdx === $sylCount - 1)
 					$part .= sprintf("<%s> ", parent::formatTime($syl['endtime'], true));
 				$body .= $part;
 			}
@@ -167,14 +168,19 @@ class AppleController extends Controller
 				$body .= "<" . parent::formatTime($line['endtime'], true) . ">" . PHP_EOL;
 			if ($line['background'] === true) {
 				$body .= '[bg: ';
-				foreach ($line['backgroundText'] as $syl) {
+				$bgCount=count($line['backgroundText']);
+				foreach ($line['backgroundText'] as $bgIdx => $syl) {
 					$part = sprintf(
 						"<%s>%s",
 						parent::formatTime($syl['timestamp'], true),
 						$syl['text']
 					);
-					if ($syl['part'] === false)
-						$part .= sprintf("<%s> ", parent::formatTime($syl['endtime'], true));
+					// $endBgTime = parent::formatTime($syl['endtime'], true);
+					if ($syl['part'] === false && $bgIdx < ($bgCount - 1)) $part .= ' ';
+					else if ($bgIdx === $bgCount - 1)
+						$part .= sprintf("<%s>", parent::formatTime($syl['endtime'], true));
+					// if ($bgIdx ===  - 1) $part .= '<' . $endBgTime . '>';
+					// else if ($syl['part'] === false) $part .= '<' . $endBgTime . '> ';
 					$body .= $part;
 				}
 				$body .= ']' . PHP_EOL;

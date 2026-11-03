@@ -48,7 +48,7 @@ php artisan backpack:user
 
 ### Additional Configuration
 
-#### Deezer, Spotify, ~~Amazon Music~~, Genius, Apple Music (Paxsenix), song downloaders (Deezer, Spotify, Apple Music, and ~~Amazon Music~~), and YouTube Downloader
+#### Deezer, Spotify, Genius, Apple Music (Paxsenix), song downloaders (Deezer, Spotify, and Apple Music), and YouTube Downloader
 
 Requires API Token. If not configured, it will be disabled. Please note that Paxsenix API is unstable.
 1. Log in to [Paxsenix API](https://api.paxsenix.org/dashboard) with your GitHub account.
@@ -90,9 +90,9 @@ Password: password
 
 Solution: 
 1. Download [cacert.pem](https://curl.se/ca/cacert.pem) and save to `\path\to\php\extras\ssl`.
-	- Example: `C:\wamp64\bin\php\php8.4.21\extras\ssl`
+	- Example: `C:\wamp64\bin\php\php8.5.12\extras\ssl`
 2. Open php.ini file, set `curl.cainfo` value to `"path\to\php\extras\ssl\cacert.pem"` (with quotes), remove ; at leading and save.
-	- Example: `"C:\wamp64\bin\php\php8.4.21\extras\ssl\cacert.pem"`
+	- Example: `"C:\wamp64\bin\php\php8.5.12\extras\ssl\cacert.pem"`
 3. Restart php and web server if applicable.
 
 ## Why aimp_webLyrics.ini file exist?

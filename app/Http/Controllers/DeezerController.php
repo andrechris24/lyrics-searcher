@@ -78,7 +78,9 @@ class DeezerController extends Controller
 							parent::formatTime($line['start'] - mt_rand(2400, 3600), true)
 						);
 					} else $wbw .= '[' . parent::formatTime($line['start'], true) . ']';
-					foreach ($line['words'] as $syl) $wbw .= self::mergeSyl($syl);
+					$wordCounts = count($line['words']);
+					foreach ($line['words'] as $wordIdx => $syl)
+						$wbw .= self::mergeSyl($syl, $wordIdx, $wordCounts);
 					$wbw .= (env('MINILYRICS_COMPATIBLE', false) ? ' <' . parent::formatTime($line['end'], true) . '>' : '') . PHP_EOL;
 					if ($idx === count($r['synchronizedWordByWordLines']) - 1)
 						$wbw .= $lastTime ?? '[' . parent::formatTime($line['end'] + 1, true) . ']' . PHP_EOL;
@@ -132,14 +134,12 @@ class DeezerController extends Controller
 			);
 		}
 	}
-	private static function mergeSyl(array $syl): string
+	private static function mergeSyl(array $syl, int $wordIdx, int $wordCounts): string
 	{
-		$part = sprintf(
-			"<%s>%s<%s> ",
-			parent::formatTime($syl['start'], true),
-			$syl['word'],
-			parent::formatTime($syl['end'], true)
-		);
+		$part = sprintf("<%s>%s", parent::formatTime($syl['start'], true), $syl['word']);
+		if ($wordIdx < $wordCounts - 1) $part .= ' ';
+		else if ($wordIdx === $wordCounts - 1)
+			$part .= sprintf("<%s> ", parent::formatTime($syl['end'], true));
 		return $part;
 	}
 }

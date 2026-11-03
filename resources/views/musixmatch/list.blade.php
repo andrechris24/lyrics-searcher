@@ -28,10 +28,15 @@
 					$lyricType = 'No Lyrics';
 					$color = 'text-danger';
 				}
-				$covers=[$track['album_coverart_800x800'],$track['album_coverart_500x500'],$track['album_coverart_350x350'],$track['album_coverart_100x100']];
+				$covers=  [
+					$track['album_coverart_800x800'],
+					$track['album_coverart_500x500'],
+					$track['album_coverart_350x350'],
+					$track['album_coverart_100x100']
+				];
 				foreach($covers as $cover){
 					if(!empty($cover)){
-						$art=$cover;
+						$art = $cover;
 						break;
 					}
 				}
