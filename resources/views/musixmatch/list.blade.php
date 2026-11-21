@@ -28,7 +28,7 @@
 					$lyricType = 'No Lyrics';
 					$color = 'text-danger';
 				}
-				$covers=  [
+				$covers = [
 					$track['album_coverart_800x800'],
 					$track['album_coverart_500x500'],
 					$track['album_coverart_350x350'],
@@ -42,7 +42,6 @@
 				}
 				if(empty($art))
 					$art = 'https://placehold.co/500?text=' . urlencode($track['album_name']);
-				$unavailable = $track['instrumental'] || !$track['has_lyrics'];
 			@endphp
 			<div class="col">
 				<div class="card">
@@ -70,7 +69,7 @@
 							<div class="btn-group" role="group">
 								<button type="button" class="btn btn-primary dropdown-toggle"
 									data-coreui-toggle="dropdown" aria-expanded="false"
-									aria-disabled="{{ $unavailable }}" @disabled($unavailable)>
+									aria-disabled="{{ !$track['has_lyrics'] }}" @disabled(!$track['has_lyrics'])>
 									<i class="fa-solid fa-download" data-coreui-toggle="tooltip"
 										data-coreui-title="Download lyric"></i>
 								</button>
@@ -117,9 +116,8 @@
 									</li>
 								</ul>
 							</div>
-							<a href="{{ $track['track_share_url'] }}" @class(['btn', 'btn-info', 'disabled' => !$track['has_lyrics']])
-								aria-disabled="{{ !$track['has_lyrics'] }}" target="_blank"
-								data-coreui-toggle="tooltip" data-coreui-title="View Lyric on Musixmatch">
+							<a href="{{ $track['track_share_url'] }}" class="btn btn-info" target="_blank"
+								data-coreui-toggle="tooltip" data-coreui-title="Go to Musixmatch">
 								<i class="fa-solid fa-arrow-up-right-from-square"></i>
 							</a>
 							<a href="https://open.spotify.com/track/{{ $track['track_spotify_id'] }}"

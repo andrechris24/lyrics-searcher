@@ -1,6 +1,6 @@
 # LRCSearch
 
-<p align="center">A Laravel based lyrics searcher to Kugou, Musixmatch, NetEase, QQ Music, LRCLib, Deezer*, Spotify*, Apple Music, MegaloBiz, and lrc.red, plus optionally Local database and Plain source. This lyrics searcher contains quick search and per-provider lyrics search. LRCSearch also provides LRC converter from SRT and KRC, and now comes with song downloaders and YouTube Downloader.</p>
+<p align="center">A Laravel based lyrics searcher to Kugou, Musixmatch, NetEase, QQ Music, LRCLib, Deezer*, Spotify*, Apple Music, MegaloBiz, and lrc.red, plus optionally Local database and Plain sources. This lyrics searcher contains quick search and per-provider lyrics search. LRCSearch also provides LRC converter from SRT and KRC, and now comes with song downloaders and YouTube Downloader.</p>
 
 \*Configuration needed, read [Additional Config Setup](#additional-configuration)
 
@@ -26,7 +26,6 @@
 git clone git@github.com:andrechris24/lyrics-searcher.git
 cd lyrics-searcher
 composer install
-pnpm install #Optional, this is for eslint. You can use npm instead of pnpm
 
 # Set Environment
 copy .env.example .env #Linux: use cp instead of copy
@@ -50,7 +49,7 @@ php artisan backpack:user
 
 #### Deezer, Spotify, Genius, Apple Music (Paxsenix), song downloaders (Deezer, Spotify, and Apple Music), and YouTube Downloader
 
-Requires API Token. If not configured, it will be disabled. Please note that Paxsenix API is unstable.
+Requires API Token. If not configured, it will be disabled. Please note that Paxsenix API is unstable and it will be replaced with Rapid API if I have more free time.
 1. Log in to [Paxsenix API](https://api.paxsenix.org/dashboard) with your GitHub account.
 2. After log in, navigate to **API Keys**. Generate key, then copy generated key.
 3. Open .env file, then paste copied key into **PAXSENIX_TOKEN** entry and Save.

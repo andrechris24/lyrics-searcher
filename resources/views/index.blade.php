@@ -6,7 +6,7 @@
 		<p class="text-center">Welcome to LRCSearch! This site provides lyrics search from
 			Kugou, NetEase, QQ Music, Musixmatch, LRCLib, Deezer, Apple Music, lrc.red,
 			MegaloBiz, plus optionally local server and plain sources.
-			This form below is a quick search to 6 providers.</p>
+			This form below is a quick search to 5 providers.</p>
 		<form class="row g-3 mb-3" action="#" id="searchSongLyric">
 			<div class="col-12 col-md-8">
 				<div class="input-group input-group-lg">
@@ -27,8 +27,7 @@
 						<option value="musixmatch">Musixmatch</option>
 						<option value="lrclib">LRCLib</option>
 						<option value="plains">Lyrics.ovh</option>
-						<option value="genius">Genius</option>
-						<option value="youtube">YouTube</option>
+						<option value="genius" @disabled(empty(env("PAXSENIX_TOKEN")))>Genius</option>
 						<option value="local">Local</option>
 					</select>
 					<label for="lyric-source" class="form-label">

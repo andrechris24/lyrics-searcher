@@ -80,16 +80,14 @@
 							<a class="dropdown-item" href="#" id="dl-synced">Synced</a>
 						</li>
 						<li>
-							<a class="dropdown-item" href="#" id="dl-syllyric"
-								data-coreui-toggle="tooltip"
-								data-coreui-title="Not all players supports Syllable lyrics, use with compatible players like Gramophone (Android) or AMLL Player (Windows, Linux, macOS)">
+							<a class="dropdown-item" href="#" id="dl-syllyric" data-coreui-toggle="tooltip"
+								data-coreui-title="Not all players supports Syllable lyrics, use with compatible players like Gramophone (Android) or Noctis (Windows, Linux, macOS)">
 								Syllable
 							</a>
 						</li>
 						<li>
-							<a class="dropdown-item" href="#" id="dl-multisyllyric"
-								data-coreui-toggle="tooltip"
-								data-coreui-title="Not all players supports Syllable lyrics, use with compatible players like Gramophone (Android) or AMLL Player (Windows, Linux, macOS)">
+							<a class="dropdown-item" href="#" id="dl-multisyllyric" data-coreui-toggle="tooltip"
+								data-coreui-title="Not all players supports Syllable lyrics, use with compatible players like Gramophone (Android) or Noctis (Windows, Linux, macOS)">
 								Multi Person Syllable
 							</a>
 						</li>

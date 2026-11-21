@@ -41,8 +41,7 @@ $("#searchSongLyric").on("submit", function (e) {
 				} else {
 					if (
 						data.source !== "lyrics.ovh" &&
-						data.source !== "genius" &&
-						data.source !== "youtube"
+						data.source !== "genius"
 					) {
 						fileName = `${data.artist} - ${data.title}`;
 						meta = `\n[ar:${data.artist}]\n[ti:${data.title}]\n[al:${data.album}]\n`;
@@ -161,12 +160,7 @@ $("#searchSongLyric").on("submit", function (e) {
 							$("#modalGenius").modal("show");
 							break;
 						case "youtube":
-							$("#youtube-lyrics-content").text(data.content);
-							$("#youtube-song-title").text(data.title);
-							$("#youtube-song-artist").text(data.artist);
-							$("#youtube-btn").attr("href", `https://youtu.be/${data.id}`);
-							$("#youtube-art").attr("src", data.cover);
-							$("#modalYouTube").modal("show");
+							toast.fire({ icon: "error", text: "YouTube source is no longer available" });
 							break;
 						default:
 							toast.fire({ icon: "error", text: "Unsupported source" });

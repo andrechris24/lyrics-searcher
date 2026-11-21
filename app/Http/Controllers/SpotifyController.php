@@ -89,7 +89,7 @@ class SpotifyController extends Controller
 		if ($lyrics['lyrics']['syncType'] === 'UNSYNCED') {
 			$content = $spotify->getRawLyrics($lyrics['lyrics']['lines']);
 		} else {
-			$content = "[id:{$lyrics['lyrics']['providerLyricsId']}]\n";
+			$content = '';
 			foreach ($spotify->getLrcLyrics($lyrics['lyrics']['lines']) as $lines) {
 				$content .= "[{$lines['timeTag']}]{$lines['words']}\n";
 			}

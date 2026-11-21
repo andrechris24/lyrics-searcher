@@ -17,7 +17,7 @@ class SingleController extends Controller
 			'title' => 'required|string',
 			'artist' => 'required|string',
 			'album' => 'nullable|string',
-			'source' => 'required|in:lrclib,musixmatch,plains,local,genius,youtube'
+			'source' => 'required|in:lrclib,musixmatch,plains,local,genius'
 		]);
 		try {
 			switch ($req['source']) {
@@ -197,31 +197,8 @@ class SingleController extends Controller
 					}
 					break;
 				case 'youtube':
-					$response = Http::retry(2, 100, throw: false)->timeout(25000)->get(
-						'https://lyrics.lewdhutao.my.eu.org/v2/youtube/lyrics',
-						['title' => $req['title'], 'artist' => $req['artist']]
-					);
-					$r = $response->json(null, null, JSON_THROW_ON_ERROR);
-					$data = $r['data'];
-					if (!array_key_exists('lyrics', $data)) {
-						Log::error('YouTube request error: ', $data);
-						if (array_key_exists('response', $data) || array_key_exists('respone', $data)) {
-							abort(
-								(int)substr($data['response'] ?? $data['respone'], 0, 3),
-								$data['message'] ?? 'YouTube API error ' . $data['response'] ?? $data['respone']
-							);
-						}
-						abort(404, 'No lyric data found with YouTube API');
-					}
-					return response()->json([
-						'title' => $data['trackName'],
-						'artist' => $data['artistName'],
-						'content' => $data['lyrics'],
-						'instrumental' => false,
-						'cover' => $data['artworkUrl'],
-						'id' => $data['trackId'],
-						'source' => 'youtube'
-					]);
+					abort(400, 'YouTube source is no longer available');
+					break;
 				default:
 					abort(422, 'Unsupported source');
 					break;

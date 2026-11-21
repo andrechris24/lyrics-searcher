@@ -93,7 +93,7 @@
 								data-href="{{ $result['trackViewUrl'] ?? $result['url'] }}"
 								data-artist="{{ $result['artistName'] }}"
 								data-title="{{ $result['trackName'] ?? $result['name'] }}"
-								data-coreui-toggle="tooltip" data-coreui-title="Download song (Buggy server)">
+								data-coreui-toggle="tooltip" data-coreui-title="Download song (Unstable)">
 								<i class="fa-solid fa-download"></i>
 							</button>
 							<a href="{{ $result['trackViewUrl'] ?? ($result['url'] ?? '#') }}"

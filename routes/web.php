@@ -126,6 +126,7 @@ Route::prefix('lrcred')->name('lrcred.')->group(function () {
 			Route::get('results', 'standard');
 			Route::get('advanced/results', 'advanced')->name('.advanced');
 		});
+		Route::get('{isrc}', 'aimp');
 	});
 });
 // Route::prefix('youtube')->name('youtube.')->group(function () {

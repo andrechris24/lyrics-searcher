@@ -168,7 +168,7 @@ class AppleController extends Controller
 				$body .= "<" . parent::formatTime($line['endtime'], true) . ">" . PHP_EOL;
 			if ($line['background'] === true) {
 				$body .= '[bg: ';
-				$bgCount=count($line['backgroundText']);
+				$bgCount = count($line['backgroundText']);
 				foreach ($line['backgroundText'] as $bgIdx => $syl) {
 					$part = sprintf(
 						"<%s>%s",
