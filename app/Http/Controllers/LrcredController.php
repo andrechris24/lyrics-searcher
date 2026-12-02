@@ -39,9 +39,10 @@ class LrcredController extends Controller
 			);
 		}
 	}
-	public function aimp(string $isrc){
-		$r = Http::retry(2, 100)->timeout(25000)->get(self::$lrcUrl.$isrc.'.lrc');
-		return response()->json(['content'=>$r->body()]);
+	public function aimp(string $isrc)
+	{
+		$r = Http::retry(2, 100)->timeout(25000)->get(self::$lrcUrl . $isrc . '.lrc');
+		return response()->json(['content' => $r->body()]);
 	}
 	private static function matchError(mixed $ex): string
 	{

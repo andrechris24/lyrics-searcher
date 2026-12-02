@@ -1,4 +1,4 @@
-/* global basicForm, advancedForm, toast */
+/* global basicForm, advancedForm, toast, coreui */
 $(basicForm).submit(function (event) {
 	event.preventDefault();
 	sendAjax("/lrcred/results", $(basicForm).serialize());

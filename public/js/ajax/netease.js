@@ -1,5 +1,5 @@
 /* global blobDL, toast, zpad, basicForm */
-let lyricContents, klyricContent, fileName, ext;
+let lyricContents, klyricContent, fileName, ext, neteaseLrcReq;
 const lyricsModal = document.getElementById("modalLyrics"),
 	lyricDL = document.getElementById("dl-synced"),
 	klyricDL = document.getElementById("dl-klyric");
@@ -25,59 +25,69 @@ if (lyricsModal) {
 
 		// Set file name and contents on save
 		fileName = `${artistName} - ${songName}`;
-		$.ajax({
-			url: `/netease/${songID}`,
-			beforeSend: function () {
-				$(".placeholder-glow").removeClass("d-none");
-				$("#lyrics-content").text("");
-				$("#save-btn").prop('disabled', true);
-			},
-			complete: function () {
-				$(".placeholder-glow").addClass("d-none");
-			},
-			success: function (data) {
-				try {
-					$("#save-btn").prop('disabled', false);
-					if (typeof data.klyric !== "undefined") {
-						if (data.klyric.lyric !== "" && data.klyric.lyric !== null) {
-							$("#dl-klyric").removeClass("disabled");
-							klyricContent = `${metaLyric}[ve:${data.klyric.version}]\n${parseKLyric(data.klyric.lyric)}`;
+		setTimeout(
+			neteaseLrcReq = $.ajax({
+				url: `/netease/${songID}`,
+				beforeSend: function () {
+					$(".placeholder-glow").removeClass("d-none");
+					$("#lyrics-content").text("");
+					$("#save-btn").prop("disabled", true);
+				},
+				complete: function () {
+					$(".placeholder-glow").addClass("d-none");
+				},
+				success: function (data) {
+					try {
+						$("#save-btn").prop("disabled", false);
+						if (typeof data.klyric !== "undefined") {
+							if (data.klyric.lyric !== "" && data.klyric.lyric !== null) {
+								$("#dl-klyric").removeClass("disabled");
+								klyricContent = `${metaLyric}[ve:${data.klyric.version}]\n${parseKLyric(data.klyric.lyric)}`;
+							} else {
+								$("#dl-klyric").addClass("disabled");
+								klyricContent = "";
+							}
 						} else {
 							$("#dl-klyric").addClass("disabled");
 							klyricContent = "";
 						}
-					} else {
-						$("#dl-klyric").addClass("disabled");
-						klyricContent = "";
+						if (!data.lrc.lyric.match(/\[(\d+):(\d+).(\d+)\]/)) {
+							lyricContents = `${fileName}\n\n${data.lrc.lyric}`;
+							ext = "txt";
+						} else {
+							lyricContents = `${metaLyric}[ve:${data.lrc.version ?? 1}]\n${data.lrc.lyric}`;
+							ext = "lrc";
+						}
+						$("#lyrics-content").text(data.lrc.lyric);
+					} catch (e) {
+						console.error(e);
+						toast.fire({
+							icon: "error",
+							text: "Script error detected while fetching lyric. Please contact site owner."
+						});
 					}
-					if (!data.lrc.lyric.match(/\[(\d+):(\d+).(\d+)\]/)) {
-						lyricContents = `${fileName}\n\n${data.lrc.lyric}`;
-						ext = "txt";
-					} else {
-						lyricContents = `${metaLyric}[ve:${data.lrc.version ?? 1}]\n${data.lrc.lyric}`;
-						ext = "lrc";
-					}
-					$("#lyrics-content").text(data.lrc.lyric);
-				} catch (e) {
-					console.error(e);
+				},
+				error: function (xhr, st, err) {
+					console.warn(`${st}: ${err}`);
+					if (st === "abort") return;
 					toast.fire({
 						icon: "error",
-						text: "Script error detected while fetching lyric. Please contact site owner."
+						text:
+							st === "timeout"
+								? "Connection timed out"
+								: (xhr.responseJSON?.message ?? "Server connection was lost")
 					});
+					$("#modalLyrics").modal("hide");
 				}
-			},
-			error: function (xhr, st, err) {
-				console.warn(`${st}: ${err}`);
-				toast.fire({
-					icon: "error",
-					text:
-						st === "timeout"
-							? "Connection timed out"
-							: (xhr.responseJSON?.message ?? "Server connection was lost")
-				});
-				$("#modalLyrics").modal("hide");
-			}
-		});
+			}),500
+		);
+		
+	});
+	lyricsModal.addEventListener("hide.coreui.modal", () => {
+		if (neteaseLrcReq && neteaseLrcReq.readyState !== 4) {
+			neteaseLrcReq.abort();
+			console.warn("Aborted NetEase lyric request");
+		}
 	});
 }
 $(basicForm).submit(function (event) {

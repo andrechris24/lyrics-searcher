@@ -1,5 +1,5 @@
 /* global luxon, toast, blobDL, basicForm, advancedAltForm */
-let lrcContents, fileName;
+let lrcContents, fileName, megalobizLrcReq;
 const lyricsModal = document.getElementById("modalLyrics");
 if (lyricsModal) {
 	lyricsModal.addEventListener("show.coreui.modal", (event) => {
@@ -19,46 +19,63 @@ if (lyricsModal) {
 		$("#song-artist").text(artistName ?? '-');
 
 		// Set file name and contents on save
-		fileName = (artistName === '' || artistName === null ? artistName + ' - ' : '') + songName;
-		$.ajax({
-			url: `/megalobiz/${songID}`,
-			beforeSend: function () {
-				$(".placeholder-glow").removeClass("d-none");
-				$("#lyric-content").text("");
-				$("#lrc-owner").text("");
-				$("#lrc-update").text("");
-				$("#save-btn").prop("disabled", true);
-			},
-			complete: function () {
-				$(".placeholder-glow").addClass("d-none");
-			},
-			success: function (data) {
-				try {
-					lrcContents = (data.synced_by === '' || data.synced_by === null ? '[by:MegaloBiz]\n' : '') + data.lrc;
-					$("#save-btn").prop("disabled", false);
-					$("#lyric-content").text(data.lrc);
-					$("#lrc-owner").text(data.synced_by ?? 'Guest');
-					$("#lrc-update").text(luxon.DateTime.fromISO(data.updated_at).toFormat('cccc, d LLLL yyyy'));
-				} catch (e) {
-					console.error(e);
+		fileName =
+			(artistName === "" || artistName === null ? `${artistName} - ` : "") +
+			songName;
+		setTimeout(
+			megalobizLrcReq = $.ajax({
+				url: `/megalobiz/${songID}`,
+				beforeSend: function () {
+					$(".placeholder-glow").removeClass("d-none");
+					$("#lyric-content").text("");
+					$("#lrc-owner").text("");
+					$("#lrc-update").text("");
+					$("#save-btn").prop("disabled", true);
+				},
+				complete: function () {
+					$(".placeholder-glow").addClass("d-none");
+				},
+				success: function (data) {
+					try {
+						lrcContents =
+							(data.synced_by === "" || data.synced_by === null
+								? "[by:MegaloBiz]\n"
+								: "") + data.lrc;
+						$("#save-btn").prop("disabled", false);
+						$("#lyric-content").text(data.lrc);
+						$("#lrc-owner").text(data.synced_by ?? "Guest");
+						$("#lrc-update").text(
+							luxon.DateTime.fromISO(data.updated_at).toFormat(
+								"cccc, d LLLL yyyy"
+							)
+						);
+					} catch (e) {
+						console.error(e);
+						toast.fire({
+							icon: "error",
+							text: "Script error detected while fetching lyric. Please contact site oowner."
+						});
+					}
+				},
+				error: function (xhr, st, err) {
+					console.warn(`${st}: ${err}`);
+					if (st === "abort") return;
 					toast.fire({
 						icon: "error",
-						text: "Script error detected while fetching lyric. Please contact site oowner."
+						text:
+							st === "timeout"
+								? "Connection timed out"
+								: (xhr.responseJSON?.message ?? "Server connection was lost")
 					});
+					$("#modalLyrics").modal("hide");
 				}
-			},
-			error: function (xhr, st, err) {
-				console.warn(`${st}: ${err}`);
-				toast.fire({
-					icon: "error",
-					text:
-						st === "timeout"
-							? "Connection timed out"
-							: (xhr.responseJSON?.message ?? "Server connection was lost")
-				});
-				$("#modalLyrics").modal("hide");
-			}
-		});
+			}), 500);
+	});
+	lyricsModal.addEventListener("hide.coreui.modal", () => {
+		if (megalobizLrcReq && megalobizLrcReq.readyState !== 4) {
+			megalobizLrcReq.abort();
+			console.warn("Aborted MegaloBiz lyric request");
+		}
 	});
 } else console.warn("No lyrics modal found");
 $(document).on("click", "#save-btn", function () {

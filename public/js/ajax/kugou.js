@@ -1,5 +1,5 @@
 /* global blobDL, toast, Swal, zpad, basicForm */
-let songID, fileName, dt_lyrics, lyricContent;
+let songID, fileName, dt_lyrics, lyricContent, kugouLrcList;
 const lyricsModal = document.getElementById("modalLyrics");
 if (lyricsModal) {
 	$.fn.dataTable.ext.errMode = "none";
@@ -22,14 +22,18 @@ if (lyricsModal) {
 			ajax: {
 				url: `/kugou/${songID}`,
 				dataSrc: "",
+				beforeSend: function (xhr) {
+					kugouLrcList = xhr;
+				},
 				error: function (xhr, st, err) {
 					console.warn(`${st}: ${err}`);
+					if (st === "abort") return;
 					toast.fire({
 						icon: "error",
 						text:
 							st === "timeout"
 								? "Connection timed out"
-								: (xhr.responseJSON?.message ?? 'Server connection was lost')
+								: (xhr.responseJSON?.message ?? "Server connection was lost")
 					});
 				}
 			},
@@ -66,6 +70,12 @@ if (lyricsModal) {
 				}
 			]
 		});
+	});
+	lyricsModal.addEventListener("hide.coreui.modal", () => {
+		if (kugouLrcList && kugouLrcList.readyState !== 4) {
+			kugouLrcList.abort();
+			console.warn("Aborted Kugou lyric list request");
+		}
 	});
 }
 document.addEventListener("focusin", (e) => {

@@ -1,5 +1,5 @@
 /* global blobDL, toast, Swal, musicDL */
-let plainContents, syncedContents, fileName, meta, srtContents, srtIdx;
+let plainContents, syncedContents, fileName, meta, srtContents, srtIdx, spotifyLrcReq;
 const plainDL = document.getElementById("download-link-plain"),
 	syncedDL = document.getElementById("download-link-synced"),
 	srtDL = document.getElementById("download-link-srt"),
@@ -82,81 +82,89 @@ if (lyricsModal) {
 		meta = `\n[ar:${artistName}]\n[ti:${songName}]\n`;
 		$("#song-title").text(songName);
 		$("#song-artist").text(artistName);
-		$.ajax({
-			url: `/spotify/${songID}`,
-			beforeSend: function () {
-				$("#lyrics-content").text("");
-				$("#song-copyright").text("");
-				$("#lyric-type").text("");
-				$(".placeholder-glow").removeClass("d-none");
-			},
-			complete: function () {
-				$(".placeholder-glow").addClass("d-none");
-			},
-			success: function (data) {
-				try {
-					if (Array.isArray(data.syllable) && data.syllable.length > 0) {
-						console.log(data.syllable);
+		setTimeout(
+			spotifyLrcReq=$.ajax({
+				url: `/spotify/${songID}`,
+				beforeSend: function () {
+					$("#lyrics-content").text("");
+					$("#song-copyright").text("");
+					$("#lyric-type").text("");
+					$(".placeholder-glow").removeClass("d-none");
+				},
+				complete: function () {
+					$(".placeholder-glow").addClass("d-none");
+				},
+				success: function (data) {
+					try {
+						if (Array.isArray(data.syllable) && data.syllable.length > 0) {
+							console.log(data.syllable);
+							toast.fire({
+								icon: "info",
+								text: "Syllable lyric found. Please inform site owner to implement this type."
+							});
+						}
+						plainContents = `${fileName}\n\n${data.plain}`;
+						$("#lyric-type").text(data.type);
+						if (
+							data.synced === "" ||
+							data.synced === null ||
+							data.type === "UNSYNCED"
+						) {
+							syncedDL.classList.add("disabled");
+							syncedContents = null;
+						} else {
+							syncedDL.classList.remove("disabled");
+							syncedContents = `[id:${data.id}]${meta}[by:${data.provider}]\n`;
+							for (const lines of data.synced) {
+								syncedContents += `[${lines.timeTag}]${lines.words}\n`;
+							}
+						}
+						if (
+							data.srt === "" ||
+							data.srt === null ||
+							data.type === "UNSYNCED"
+						) {
+							srtDL.classList.add("disabled");
+							srtContents = null;
+						} else {
+							srtDL.classList.remove("disabled");
+							srtContents = "";
+							srtIdx = 0;
+							for (const srtLines of data.srt) {
+								if (srtLines.words === "" || srtLines.words === "\u266a")
+									continue;
+								srtContents += `${++srtIdx}\n${srtLines.startTime} --> ${srtLines.endTime}\n${srtLines.words}\n\n`;
+							}
+						}
+						$("#lyrics-content").text(data.plain);
+						$("#song-copyright").text(data.provider);
+					} catch (e) {
+						console.error(e);
 						toast.fire({
-							icon: "info",
-							text: "Syllable lyric found. Please inform site owner to implement this type."
+							icon: "error",
+							text: "Script error detected while fetching lyric. Please contact site owner."
 						});
 					}
-					plainContents = `${fileName}\n\n${data.plain}`;
-					$("#lyric-type").text(data.type);
-					if (
-						data.synced === "" ||
-						data.synced === null ||
-						data.type === "UNSYNCED"
-					) {
-						syncedDL.classList.add("disabled");
-						syncedContents = null;
-					} else {
-						syncedDL.classList.remove("disabled");
-						syncedContents = `[id:${data.id}]${meta}[by:${data.provider}]\n`;
-						for (const lines of data.synced) {
-							syncedContents += `[${lines.timeTag}]${lines.words}\n`;
-						}
-					}
-					if (
-						data.srt === "" ||
-						data.srt === null ||
-						data.type === "UNSYNCED"
-					) {
-						srtDL.classList.add("disabled");
-						srtContents = null;
-					} else {
-						srtDL.classList.remove("disabled");
-						srtContents = "";
-						srtIdx = 0;
-						for (const srtLines of data.srt) {
-							if (srtLines.words === "" || srtLines.words === "\u266a")
-								continue;
-							srtContents += `${++srtIdx}\n${srtLines.startTime} --> ${srtLines.endTime}\n${srtLines.words}\n\n`;
-						}
-					}
-					$("#lyrics-content").text(data.plain);
-					$("#song-copyright").text(data.provider);
-				} catch (e) {
-					console.error(e);
+				},
+				error: function (xhr, st, err) {
+					console.warn(`${st}: ${err}`);
 					toast.fire({
 						icon: "error",
-						text: "Script error detected while fetching lyric. Please contact site owner."
+						text:
+							st === "timeout"
+								? "Connection timed out"
+								: (xhr.responseJSON?.message ?? "Server connection was lost")
 					});
+					$("#modalMX").modal("hide");
 				}
-			},
-			error: function (xhr, st, err) {
-				console.warn(`${st}: ${err}`);
-				toast.fire({
-					icon: "error",
-					text:
-						st === "timeout"
-							? "Connection timed out"
-							: (xhr.responseJSON?.message ?? "Server connection was lost")
-				});
-				$("#modalMX").modal("hide");
-			}
-		});
+			}),500
+		);
+	});
+	lyricsModal.addEventListener("hide.coreui.modal", function () {
+		if (spotifyLrcReq && spotifyLrcReq.readyState !== 4) {
+			spotifyLrcReq.abort();
+			console.warn("Aborted Spotify lyric request");
+		}
 	});
 } else console.warn("No lyric preview modal found");
 plainDL.onclick = function (e) {

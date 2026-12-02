@@ -17,7 +17,7 @@ class SingleController extends Controller
 			'title' => 'required|string',
 			'artist' => 'required|string',
 			'album' => 'nullable|string',
-			'source' => 'required|in:lrclib,musixmatch,plains,local,genius'
+			'source' => 'required|in:lrclib,musixmatch,plains,genius'
 		]);
 		try {
 			switch ($req['source']) {
@@ -152,16 +152,16 @@ class SingleController extends Controller
 						abort(500, 'Unknown response from Lyrics.ovh');
 					}
 					break;
-				case 'local':
-					$model = Lyric::whereLike('title', "%{$req['title']}%")
-						->whereLike('artist', "%{$req['artist']}%");
-					if (!empty($req['album']))
-						$model->whereLike('album', "%{$req['album']}%");
-					$data = $model->firstOrFail();
-					$data['user'] = $data->user;
-					$data['source'] = 'local';
-					$data['instrumental'] = false;
-					return response()->json($data);
+				// case 'local':
+				// 	$model = Lyric::whereLike('title', "%{$req['title']}%")
+				// 		->whereLike('artist', "%{$req['artist']}%");
+				// 	if (!empty($req['album']))
+				// 		$model->whereLike('album', "%{$req['album']}%");
+				// 	$data = $model->firstOrFail();
+				// 	$data['user'] = $data->user;
+				// 	$data['source'] = 'local';
+				// 	$data['instrumental'] = false;
+				// 	return response()->json($data);
 				case 'genius':
 					abort_if(
 						empty(env('PAXSENIX_TOKEN')),
@@ -195,9 +195,6 @@ class SingleController extends Controller
 						Log::error('Unknown Genius API response: ', $r);
 						abort(500, 'Unknown response from Genius');
 					}
-					break;
-				case 'youtube':
-					abort(400, 'YouTube source is no longer available');
 					break;
 				default:
 					abort(422, 'Unsupported source');

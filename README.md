@@ -49,12 +49,12 @@ php artisan backpack:user
 
 #### Deezer, Spotify, Genius, Apple Music (Paxsenix), song downloaders (Deezer, Spotify, and Apple Music), and YouTube Downloader
 
-Requires API Token. If not configured, it will be disabled. Please note that Paxsenix API is unstable and it will be replaced with Rapid API if I have more free time.
+Requires API Token. If not configured, it will be disabled. Please note that Paxsenix API is unstable and it will be replaced with Rapid API if I have free time.
 1. Log in to [Paxsenix API](https://api.paxsenix.org/dashboard) with your GitHub account.
 2. After log in, navigate to **API Keys**. Generate key, then copy generated key.
 3. Open .env file, then paste copied key into **PAXSENIX_TOKEN** entry and Save.
 
-#### For Spotify Lyrics
+#### For Spotify Lyrics (This API will be replaced by Rapid API)
 
 > [!CAUTION]
 > Please do not use main Spotify account to avoid risk of unwanted issues like being suspended. Use secondary or throwaway account instead.

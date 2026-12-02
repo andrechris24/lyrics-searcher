@@ -140,17 +140,17 @@ $("#searchSongLyric").on("submit", function (e) {
 							$("#lyrics-ovh-content").text(data.content);
 							$("#modalLyricsOVH").modal("show");
 							break;
-						case "local":
-							$("#local-content").text(data.content);
-							$("#local-song-artist").text(data.artist);
-							$("#local-song-title").text(data.title);
-							$("#local-song-album").text(data.album);
-							$("#local-song-duration").text(
-								`${formatSeconds(data.duration)} (offset: ${data.offset})`
-							);
-							$("#lyric-by").text(data.user.name);
-							$("#modalLocal").modal("show");
-							break;
+						// case "local":
+						// 	$("#local-content").text(data.content);
+						// 	$("#local-song-artist").text(data.artist);
+						// 	$("#local-song-title").text(data.title);
+						// 	$("#local-song-album").text(data.album);
+						// 	$("#local-song-duration").text(
+						// 		`${formatSeconds(data.duration)} (offset: ${data.offset})`
+						// 	);
+						// 	$("#lyric-by").text(data.user.name);
+						// 	$("#modalLocal").modal("show");
+							// break;
 						case "genius":
 							$("#genius-lyrics-content").text(data.content);
 							$("#genius-song-title").text(data.title);

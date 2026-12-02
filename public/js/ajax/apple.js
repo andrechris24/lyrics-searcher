@@ -5,7 +5,8 @@ let syncedLyricContents,
 	multisylLyricContent,
 	ttmlContent,
 	fileName,
-	sourceName;
+	sourceName,
+	appleLrcReq;
 const lyricsModal = document.getElementById("modalLyrics"),
 	plainLyricDL = document.getElementById("dl-plain"),
 	syncedLyricDL = document.getElementById("dl-synced"),
@@ -49,77 +50,85 @@ if (lyricsModal) {
 
 		// Set file name and contents on save
 		fileName = `${artistName} - ${songName}`;
-		$.ajax({
-			url: '/apple/get',
-			data: {
-				id: songID,
-				source: source
-			},
-			beforeSend: function () {
-				$(".placeholder-glow").removeClass("d-none");
-				$("#lyrics-content").text("");
-				$("#song-writers").text("");
-				$("#song-lyric-type").text("");
-				$("#save-btn").prop('disabled', true);
-			},
-			complete: function () {
-				$(".placeholder-glow").addClass("d-none");
-			},
-			success: function (data) {
-				try {
-					const metaLyric =
-						`[id:${data.id}]\n[ar:${artistName}]\n[ti:${songName}]\n[al:${albumName}]\n` +
-						`[length:${duration}]\n${data.writers !== null || data.writers !== "" ? `[lr:${data.writers}]\n` : ""}`;
-					$("#save-btn").prop('disabled', false);
-					if (data.synced !== null && data.synced !== "") {
-						$("#dl-synced").removeClass("disabled");
-						syncedLyricContents = `${metaLyric}${!data.synced.includes('[by:') ? `[by:Apple Music (${sourceName})]\n` : ''}${data.synced}`;
-					} else {
-						$("#dl-synced").addClass("disabled");
-						syncedLyricContents = "";
+		setTimeout(
+			appleLrcReq = $.ajax({
+				url: "/apple/get",
+				data: {
+					id: songID,
+					source: source
+				},
+				beforeSend: function () {
+					$(".placeholder-glow").removeClass("d-none");
+					$("#lyrics-content").text("");
+					$("#song-writers").text("");
+					$("#song-lyric-type").text("");
+					$("#save-btn").prop("disabled", true);
+				},
+				complete: function () {
+					$(".placeholder-glow").addClass("d-none");
+				},
+				success: function (data) {
+					try {
+						const metaLyric =
+							`[id:${data.id}]\n[ar:${artistName}]\n[ti:${songName}]\n[al:${albumName}]\n` +
+							`[length:${duration}]\n${data.writers !== null || data.writers !== "" ? `[lr:${data.writers}]\n` : ""}`;
+						$("#save-btn").prop("disabled", false);
+						if (data.synced !== null && data.synced !== "") {
+							$("#dl-synced").removeClass("disabled");
+							syncedLyricContents = `${metaLyric}${!data.synced.includes("[by:") ? `[by:Apple Music (${sourceName})]\n` : ""}${data.synced}`;
+						} else {
+							$("#dl-synced").addClass("disabled");
+							syncedLyricContents = "";
+						}
+						if (data.type === "Syllable") {
+							$("#dl-syllyric").removeClass("disabled");
+							sylLyricContent = `${metaLyric}[by:Apple Music (${sourceName})]\n${data.syllable}`;
+							$("#dl-multisyllyric").removeClass("disabled");
+							multisylLyricContent = `${metaLyric}[by:Apple Music (${sourceName})]\n${data.multisyl}`;
+						} else {
+							sylLyricContent = "";
+							$("#dl-syllyric").addClass("disabled");
+							multisylLyricContent = "";
+							$("#dl-multisyllyric").addClass("disabled");
+						}
+						if (data.ttml !== null && data.ttml !== "") {
+							$("#dl-ttml").removeClass("disabled");
+							ttmlContent = data.ttml;
+						} else {
+							$("#dl-ttml").addClass("disabled");
+							ttmlContent = "";
+						}
+						plainLyricContent = `${fileName}\n\n${data.plain}`;
+						$("#song-writers").text(data.writers);
+						$("#song-lyric-type").text(data.type);
+						$("#lyrics-content").text(data.plain);
+					} catch (e) {
+						console.error(e);
+						toast.fire({
+							icon: "error",
+							text: "Script error detected while fetching lyric. Please contact site owner."
+						});
 					}
-					if (data.type === "Syllable") {
-						$("#dl-syllyric").removeClass("disabled");
-						sylLyricContent = `${metaLyric}[by:Apple Music (${sourceName})]\n${data.syllable}`;
-						$("#dl-multisyllyric").removeClass("disabled");
-						multisylLyricContent = `${metaLyric}[by:Apple Music (${sourceName})]\n${data.multisyl}`;
-					} else {
-						sylLyricContent = "";
-						$("#dl-syllyric").addClass("disabled");
-						multisylLyricContent = "";
-						$("#dl-multisyllyric").addClass("disabled");
-					}
-					if (data.ttml !== null && data.ttml !== "") {
-						$("#dl-ttml").removeClass("disabled");
-						ttmlContent = data.ttml;
-					} else {
-						$("#dl-ttml").addClass("disabled");
-						ttmlContent = "";
-					}
-					plainLyricContent = `${fileName}\n\n${data.plain}`;
-					$("#song-writers").text(data.writers);
-					$("#song-lyric-type").text(data.type);
-					$("#lyrics-content").text(data.plain);
-				} catch (e) {
-					console.error(e);
+				},
+				error: function (xhr, st, err) {
+					console.warn(`${st}: ${err}`);
+					if (st === "abort") return;
 					toast.fire({
 						icon: "error",
-						text: "Script error detected while fetching lyric. Please contact site owner."
+						text:
+							st === "timeout"
+								? "Connection timed out"
+								: (xhr.responseJSON?.message ?? "Server connection was lost")
 					});
+					$("#modalLyrics").modal("hide");
 				}
-			},
-			error: function (xhr, st, err) {
-				console.warn(`${st}: ${err}`);
-				toast.fire({
-					icon: "error",
-					text:
-						st === "timeout"
-							? "Connection timed out"
-							: (xhr.responseJSON?.message ?? 'Server connection was lost')
-				});
-				$("#modalLyrics").modal("hide");
-			}
-		});
+			}), 500);
+	});
+	lyricsModal.addEventListener("hide.coreui.modal", () => {
+		if (appleLrcReq && appleLrcReq.readyState !== 4) {
+			appleLrcReq.abort();
+			console.warn("Aborted Apple lyric request");
+		}
 	});
 } else console.warn("No lyrics modal found");
 if (previewModal) {
