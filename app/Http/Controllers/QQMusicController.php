@@ -28,10 +28,7 @@ class QQMusicController extends Controller
 			);
 			if ($xmlResponse === false) {
 				$xmlErrors = libxml_get_errors();
-				Log::error(
-					'Invalid XML response: ' . $response->body() . ' (User Agent: ' . Request::userAgent() . ')',
-					$xmlErrors
-				);
+				Log::error('Invalid XML response: ' . $response->body(), $xmlErrors);
 				abort(500, 'Error parsing results: ' . json_encode(libxml_get_last_error()));
 			}
 			$xml = self::decodeJson(json_encode($xmlResponse)); //Convert XML Objects to Array
@@ -50,13 +47,14 @@ class QQMusicController extends Controller
 			}
 			if (Str::contains($req->userAgent(), '(aimp/', true)) { //for AIMP
 				$results = array();
+				Log::debug($data);
 				if (!array_key_exists('@attributes', $data['songinfo'])) {
 					foreach ($data['songinfo'] as $songdata) {
 						$results[] = [
 							'id' => $songdata['@attributes']['id'],
 							'title' => urldecode($songdata['name']),
 							'artist' => urldecode($songdata['singername']),
-							'album' => urldecode($songdata['albumname'])
+							'album' => is_array($songdata['albumname'])?'':urldecode($songdata['albumname'])
 						];
 					}
 				} else {
@@ -64,7 +62,7 @@ class QQMusicController extends Controller
 						'id' => $data['songinfo']['@attributes']['id'],
 						'title' => urldecode($data['songinfo']['name']),
 						'artist' => urldecode($data['songinfo']['singername']),
-						'album' => urldecode($data['songinfo']['albumname'])
+						'album' => is_array($data['songinfo']['albumname'])?'':urldecode($data['songinfo']['albumname'])
 					];
 				}
 				return response()->json($results);
@@ -93,10 +91,7 @@ class QQMusicController extends Controller
 			$xmlResponse = simplexml_load_string($res, 'SimpleXMLElement', LIBXML_NOCDATA);
 			if ($xmlResponse === false) {
 				$xmlErrors = libxml_get_errors();
-				Log::error(
-					"Malformed XML response: {$response->body()} (User Agent: " . Request::userAgent() . ')',
-					$xmlErrors
-				);
+				Log::error("Malformed XML response: {$response->body()}", $xmlErrors);
 				abort(
 					500,
 					'Error retrieving lyric: Malformed response (' . libxml_get_last_error() . ')'
@@ -111,10 +106,7 @@ class QQMusicController extends Controller
 			$data = $xml['cmd'];
 			if (!in_array($data['result'], [0, 200])) {
 				Log::error($data);
-				abort(
-					500,
-					"Error retrieving lyric: QQ Music error {$data['result']} (User Agent: " . Request::userAgent() . ')'
-				);
+				abort(500, "Error retrieving lyric: QQ Music error {$data['result']}");
 			}
 			abort_if(
 				empty($data['lyric']['content']),
@@ -133,10 +125,7 @@ class QQMusicController extends Controller
 					parent::setLrcAuthor($converted, 'QQ Music');
 			} else {
 				if (is_array($data['lyric']['content'])) {
-					Log::error(
-						'Malformed lyric content from QQ Music (User Agent: ' . Request::userAgent() . ') ',
-						$data['lyric']
-					);
+					Log::error('Malformed lyric content from QQ Music', $data['lyric']);
 					abort(
 						500,
 						'Malformed lyric content. Wait for a while and try again or contact site owner if issue persist.'

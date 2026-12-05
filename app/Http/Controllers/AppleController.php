@@ -175,12 +175,9 @@ class AppleController extends Controller
 						parent::formatTime($syl['timestamp'], true),
 						$syl['text']
 					);
-					// $endBgTime = parent::formatTime($syl['endtime'], true);
 					if ($syl['part'] === false && $bgIdx < ($bgCount - 1)) $part .= ' ';
 					else if ($bgIdx === $bgCount - 1)
 						$part .= sprintf("<%s>", parent::formatTime($syl['endtime'], true));
-					// if ($bgIdx ===  - 1) $part .= '<' . $endBgTime . '>';
-					// else if ($syl['part'] === false) $part .= '<' . $endBgTime . '> ';
 					$body .= $part;
 				}
 				$body .= ']' . PHP_EOL;

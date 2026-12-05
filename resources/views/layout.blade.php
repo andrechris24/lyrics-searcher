@@ -9,13 +9,13 @@
 		<title>@yield('title') | {{ env('APP_NAME') }}</title>
 
 		<!-- CoreUI CSS -->
-		<link href="https://cdn.jsdelivr.net/npm/@coreui/coreui@5.9.1/dist/css/coreui.min.css" rel="stylesheet" integrity="sha384-hLBsN3gpx96kCbLUCbANpmr8cdCNM1sH85tJfeZT61uxTNIvelafstACefvdVnuP" crossorigin="anonymous">
+		<link href="https://cdn.jsdelivr.net/npm/@coreui/coreui@5.10.0/dist/css/coreui.min.css" rel="stylesheet" integrity="sha384-T2aZb1KxDvb+j1XpcTQcRpMVH184YP2qF/GrBMH/sHeq5J7tQbiceyl1t5j1/t+R" crossorigin="anonymous">
 
 		<!-- FontAwesome -->
 		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
 
 		<!-- DataTables -->
-		<link href="https://cdn.datatables.net/v/bs5/dt-3.0.4/r-4.0.3/datatables.min.css" rel="stylesheet" integrity="sha384-G+ChyOUNm/8/uQh3GBRhdblBK0mzj21kEcrp4adpM/ZZnLikKcGjROeEiHgDd7r3" crossorigin="anonymous">
+		<link href="https://cdn.datatables.net/v/bs5/dt-3.1.6/r-4.1.1/datatables.min.css" rel="stylesheet" integrity="sha384-54qdLzlhfB4EwyTF08wvPN9rkup2BSdE3MO7x7TZ1EUsYXeIos68NAdH8x9TA+9E" crossorigin="anonymous">
 
 		<link rel="stylesheet" type="text/css" href="{{ asset('css/theme.css') }}">
 		<script type="text/javascript" src="{{ asset('js/theme.js') }}"></script>
@@ -327,16 +327,14 @@
 				<a href="https://coreui.io">CoreUI</a>
 			</div>
 		</footer>  --}}
-		<script src="https://cdn.jsdelivr.net/npm/@coreui/coreui@5.9.1/dist/js/coreui.bundle.min.js" integrity="sha384-yW+X2pqDqevsUW8M2p1APhb8cm2i5jneCZe2pkEvKVATzd6517WyXz6ElE46++OE" crossorigin="anonymous"></script>
-		<script src="https://code.jquery.com/jquery-4.0.0.min.js"
-			integrity="sha256-OaVG6prZf4v69dPg6PhVattBXkcOWQB62pdZ3ORyrao="
-			crossorigin="anonymous"></script>
+		<script src="https://cdn.jsdelivr.net/npm/@coreui/coreui@5.10.0/dist/js/coreui.bundle.min.js" integrity="sha384-PK+bBi8l7EPDtLfLMhyYSiQxbyx0zP1Jtu7T/Q5CEHZmvyd6KofyMS7c/6pQX9nf" crossorigin="anonymous"></script>
+		<script src="https://code.jquery.com/jquery-4.1.0.min.js" integrity="sha256-hjRvPkFLO1JGZFMXGrzdpG6TlsHDyjp4PQeqLWRcMzk=" crossorigin="anonymous"></script>
 		<script
 			src="https://cdn.jsdelivr.net/npm/gasparesganga-jquery-loading-overlay@2.1.7/dist/loadingoverlay.min.js"
 			integrity="sha256-jLFv9iIrIbqKULHpqp/jmePDqi989pKXOcOht3zgRcw="
 			crossorigin="anonymous"></script>
 		<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-		<script src="https://cdn.datatables.net/v/bs5/dt-3.0.4/r-4.0.3/datatables.min.js" integrity="sha384-5xW4y435TjmEQQVIA0TYGVgT63bZtktS85buRaLC8KsDPpvGCTSz6k8GUV0JRo1n" crossorigin="anonymous"></script>
+		<script src="https://cdn.datatables.net/v/bs5/dt-3.1.6/r-4.1.1/datatables.min.js" integrity="sha384-oY8YK580dM9exLKYCSWEVMUj6RDUkd6dIp1N6flz9x6r17Vz6x9BBKTj2RDdEP3r" crossorigin="anonymous"></script>
 		<script src="https://cdn.jsdelivr.net/npm/pako@2.2.0/dist/pako.min.js"
 			integrity="sha256-peMhSuXPq8AbP926pjW3ik92apOLZMINVycaKX7evpI="
 			crossorigin="anonymous"></script>

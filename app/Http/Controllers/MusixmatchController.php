@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\{Request, Client\ConnectionException};
 use Illuminate\Support\Facades\{Http, Log, Session};
-use Illuminate\Support\Str;
 use JsonException;
 use Stevebauman\Location\Facades\Location;
 
@@ -194,21 +193,6 @@ class MusixmatchController extends Controller
 			}
 			$data = $r['message']['body'][$type];
 			abort_if($data['restricted'] === true, 403, 'Lyric for this song is restricted');
-			// if ($type === 'subtitle') {
-			// 	abort_if(
-			// 		$data['subtitle_id'] === parent::brokenMXResult['subtitle_id'] &&
-			// 			Str::contains($data['subtitle_body'], parent::brokenMXResult['lyric'], true),
-			// 		418,
-			// 		'Broken lyrics detected, download aborted.'
-			// 	);
-			// } else if ($type === 'lyrics') {
-			// 	abort_if(
-			// 		$data['lyrics_id'] === parent::brokenMXResult['lyric_id'] &&
-			// 			Str::contains($data['lyrics_body'], parent::brokenMXResult['lyric'], true),
-			// 		418,
-			// 		'Broken lyrics detected, download aborted.'
-			// 	);
-			// }
 			$lyrics = match ($type) {
 				'subtitle' => [
 					'content' => $data['subtitle_body'],

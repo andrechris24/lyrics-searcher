@@ -124,7 +124,6 @@ class SpotifyController extends Controller
 					'Oops, something went wrong while downloading song. Please try again later.'
 				);
 			}
-			// Log::debug($r);
 			return response()->json($r);
 		} catch (ConnectionException | RequestException | JsonException $e) {
 			abort(

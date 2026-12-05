@@ -1,7 +1,7 @@
 @if ($resultCount ?? count($results) > 0)
 	<p class="text-center">Found {{ $resultCount ?? count($results) }} result(s)</p>
 	<div class="alert alert-info">
-		Note for Zarz LRC: If you got "Lyrics service temporarily unavailable", please wait for a while and try again.
+		Note for Zarz LRC: If you got "Lyrics are temporarily unavailable", please wait for a while and try again.
 	</div>
 	<div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4 mb-3">
 		@foreach ($results as $result)
@@ -96,7 +96,7 @@
 								data-href="{{ $result['trackViewUrl'] ?? $result['url'] }}"
 								data-artist="{{ $result['artistName'] }}"
 								data-title="{{ $result['trackName'] ?? $result['name'] }}"
-								data-coreui-toggle="tooltip" data-coreui-title="Download song (Unstable)">
+								data-coreui-toggle="tooltip" data-coreui-title="Download song (Unstable, will be replaced)">
 								<i class="fa-solid fa-download"></i>
 							</button>
 							<a href="{{ $result['trackViewUrl'] ?? ($result['url'] ?? '#') }}"

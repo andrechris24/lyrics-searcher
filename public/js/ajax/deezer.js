@@ -1,5 +1,3 @@
-const { preview } = require("vite");
-
 /* global toast, blobDL, basicForm, coreui, Swal, musicDL */
 let syncedLyricContents,
 	sylLyricContent,
