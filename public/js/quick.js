@@ -87,13 +87,13 @@ $("#searchSongLyric").on("submit", function (e) {
 							$("#lrclib-song-title").text(data.title);
 							$("#lrclib-song-album").text(data.album);
 							$("#lrclib-song-duration").text(data.duration);
-							if (!data.wbw.includes("words:")) {
-								wbwDL.classList.add("disabled");
-								wbwContents = null;
-							} else {
+							if (data.wbw===true||data.wbw===1) {
 								wbwDL.classList.remove("disabled");
 								$("#lrclib-lyric-type").text("Word-by-word");
-								wbwContents = data.wbw;
+								wbwContents = data.lyricsfile;
+							} else {
+								wbwDL.classList.add("disabled");
+								wbwContents = null;
 							}
 							$("#modalLRCLib").modal("show");
 							break;
@@ -255,7 +255,7 @@ wbwDL.onclick = function (e) {
 	swalConfirm
 		.fire({
 			title: "Convert to LRC format?",
-			text: "LRCLib's Word-by-word lyric is in YAML format and only a few players supported. Convert to LRC?",
+			text: "LRCLib's Word-by-word lyric is in Lyricsfile format and only a few players supported. Convert to LRC?",
 			customClass: {
 				confirmButton: "btn btn-primary btn-lg",
 				denyButton: "btn btn-danger btn-lg me-2",

@@ -14,9 +14,10 @@ if (lyricsModal) {
 			albumName = button.getAttribute("data-coreui-album"),
 			syncedLyrics = button.getAttribute("data-coreui-synced"),
 			plainLyrics = button.getAttribute("data-coreui-plain"),
-			wbwLyrics = button.getAttribute("data-coreui-wordbyword"),
+			wbwLyrics = button.getAttribute("data-coreui-lyricsfile"),
 			duration = button.getAttribute("data-coreui-duration"),
-			lyricID = button.getAttribute("data-coreui-id");
+			lyricID = button.getAttribute("data-coreui-id"),
+			wordSync=button.getAttribute("data-coreui-wordbyword");
 
 		// Update the modal's content
 		const songArtist = document.getElementById("lrclib-song-artist"),
@@ -44,13 +45,13 @@ if (lyricsModal) {
 				`[by:LRCLib]\n[length:${songDuration.textContent}]\n${syncedLyrics}`;
 			$("#lrclib-lyric-type").text("Synced");
 		}
-		if (!wbwLyrics.includes("words:")) {
-			wbwDL.classList.add("disabled");
-			wbwContents = null;
-		} else {
+		if (wordSync==true ||wordSync==1) {
 			wbwDL.classList.remove("disabled");
 			wbwContents = wbwLyrics;
 			$("#lrclib-lyric-type").text("Word-by-word");
+		} else {
+			wbwDL.classList.add("disabled");
+			wbwContents = null;
 		}
 	});
 } else console.warn("No lyrics list modal found");
@@ -122,7 +123,7 @@ wbwDL.onclick = function (e) {
 	swalConfirm
 		.fire({
 			title: "Convert to LRC format?",
-			text: "LRCLib's Word-by-word lyric is in YAML format and only a few players supported. Convert to LRC?",
+			text: "LRCLib's Word-by-word lyric is in Lyricsfile format and only a few players supported. Convert to LRC?",
 			customClass: {
 				confirmButton: "btn btn-primary btn-lg",
 				denyButton: "btn btn-danger btn-lg me-2",

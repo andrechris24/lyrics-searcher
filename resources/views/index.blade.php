@@ -165,64 +165,6 @@
 			</div>
 		</div>
 	</div>
-	<!-- <div class="modal fade" tabindex="-1" id="modalLocal" role="dialog"
-		aria-labelledby="modalLocalLabel" aria-hidden="true">
-		<div role="document"
-			class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-fullscreen-lg-down modal-lg">
-			<div class="modal-content">
-				<div class="modal-header">
-					<h5 id="modalLocalLabel" class="modal-title">
-						Local search results for <span class="search-term"></span>
-					</h5>
-					<button type="button" class="btn-close" data-coreui-dismiss="modal"
-						aria-label="Close"></button>
-				</div>
-				<div class="modal-body">
-					<div class="row mb-3">
-						<div class="col-12 col-md-4">
-							<b>Artist</b>
-						</div>
-						<div class="col-12 col-md-8">
-							<span id="local-song-artist">...</span>
-						</div>
-						<div class="col-12 col-md-4">
-							<b>Title</b>
-						</div>
-						<div class="col-12 col-md-8">
-							<span id="local-song-title">...</span>
-						</div>
-						<div class="col-12 col-md-4">
-							<b>Album</b>
-						</div>
-						<div class="col-12 col-md-8">
-							<span id="local-song-album">-</span>
-						</div>
-						<div class="col-12 col-md-4">
-							<b>Duration</b>
-						</div>
-						<div class="col-12 col-md-8">
-							<span id="local-song-duration">--:--</span>
-						</div>
-						<div class="col-12 col-md-4">
-							<b>By</b>
-						</div>
-						<div class="col-12 col-md-8">
-							<span id="lyric-by">?</span>
-						</div>
-					</div>
-					<p id="local-content" style="white-space: pre-line"></p>
-				</div>
-				<div class="modal-footer">
-					<button type="button" class="btn btn-secondary" data-coreui-dismiss="modal">
-						Close
-					</button>
-					<button class="btn btn-primary" type="button" id="download-link-local">
-						Save
-					</button>
-				</div>
-			</div>
-		</div>
-	</div> -->
 	<div class="modal fade" tabindex="-1" id="modalGenius"
 		aria-labelledby="modalGeniusLabel" role="dialog" aria-hidden="true">
 		<div role="document"
@@ -261,48 +203,6 @@
 					</button>
 					<a href="#" class="btn btn-warning" target="_blank" id="genius-btn">
 						<i class="fa-solid fa-music"></i> Genius
-					</a>
-				</div>
-			</div>
-		</div>
-	</div>
-	<div class="modal fade" tabindex="-1" id="modalYouTube"
-		aria-labelledby="modalYouTubeLabel" role="dialog" aria-hidden="true">
-		<div role="document"
-			class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-fullscreen-lg-down modal-lg">
-			<div class="modal-content">
-				<div class="modal-header">
-					<h5 id="modalYouTubeLabel" class="modal-title">
-						YouTube Result for <span class="search-term">...</span>
-					</h5>
-					<button type="button" class="btn-close" data-coreui-dismiss="modal"
-						aria-label="Close"></button>
-				</div>
-				<div class="modal-body">
-					<div class="row mb-3">
-						<div class="col-12 col-md-4 mb-md-0 mb-2">
-							<img src="" class="img-fluid" id="youtube-art">
-						</div>
-						<div class="col-12 col-md-8">
-							<div class="callout callout-info">
-								Due to API limitation, only plain lyrics are served.
-							</div>
-							<div class="row mb-2">
-								<div class="col-4"><b>Title</b></div>
-								<div class="col-8"><span id="youtube-song-title">...</span></div>
-								<div class="col-4"><b>Artist</b></div>
-								<div class="col-8"><span id="youtube-song-artist">...</span></div>
-							</div>
-						</div>
-					</div>
-					<p id="youtube-lyrics-content" style="white-space: pre-line"></p>
-				</div>
-				<div class="modal-footer">
-					<button type="button" class="btn btn-secondary" data-coreui-dismiss="modal">
-						Close
-					</button>
-					<a href="#" class="btn btn-danger" target="_blank" id="youtube-btn">
-						<i class="fa-brands fa-youtube"></i> YouTube
 					</a>
 				</div>
 			</div>

@@ -46,8 +46,8 @@ class QQMusicController extends Controller
 				);
 			}
 			if (Str::contains($req->userAgent(), '(aimp/', true)) { //for AIMP
+				abort_if($data['songcount']===0,404,'No results found for '.$req['artist'].' - '.$req['title']);
 				$results = array();
-				Log::debug($data);
 				if (!array_key_exists('@attributes', $data['songinfo'])) {
 					foreach ($data['songinfo'] as $songdata) {
 						$results[] = [

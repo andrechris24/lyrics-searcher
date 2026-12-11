@@ -73,19 +73,23 @@ class LRCLibController extends Controller
 						parent::formatTime(($line['start_ms'] - mt_rand(2400, 3600)), true)
 					);
 				} else $lyricsfile .= "[" . parent::formatTime($line['start_ms'], true) . "]";
-				foreach ($line['words'] as $word) {
-					$lyricsfile .= sprintf(
-						"<%s>%s",
-						parent::formatTime($word['start_ms'], true),
-						$word['text']
-					);
-				}
+				if (array_key_exists('words', $line)) {
+					foreach ($line['words'] as $word) {
+						$lyricsfile .= sprintf(
+							"<%s>%s",
+							parent::formatTime($word['start_ms'], true),
+							$word['text']
+						);
+					}
+				} else $lyricsfile .= $line['text'];
 				if (array_key_exists('end_ms', $line)) {
 					$prevtime = $line['end_ms'];
 					$formattedTime = parent::formatTime($line['end_ms'], true);
 					$lyricsfile .= '<' . $formattedTime . '>' . (env('MINILYRICS_COMPATIBLE', false)
 						? ' <' . $formattedTime . '>'
 						: '') . PHP_EOL;
+					if ($idx === count($yaml['lines']) - 1)
+						$lyricsfile.='['.$formattedTime.']';
 				} else $lyricsfile .= PHP_EOL;
 			}
 			return response()->json([

@@ -229,21 +229,18 @@ class MusixmatchController extends Controller
 						parent::formatTime($line['ts'] - 3)
 					) : '[' . parent::formatTime($line['ts']) . ']';
 			}
+			$w = '';
 			foreach ($line['l'] as $word) {
-				if ($word['c'] === ' ') {
-					$richsync .= ' ';
-					continue;
-				}
-				$richsync .= sprintf(
-					"<%s>%s",
-					parent::formatTime($line['ts'] + $word['o']),
-					$word['c']
-				);
+				$w = $word['c'];
+				$richsync .=
+					($w === ' ' ? ' '
+						: sprintf("<%s>%s", parent::formatTime($line['ts'] + $word['o']), $w));
 			}
 			$formattedTime = parent::formatTime($line['te']);
-			$richsync .= '<' . $formattedTime . '>' .
-				(env('MINILYRICS_COMPATIBLE', false) ? ' <' . $formattedTime . '>' : '') .
-				PHP_EOL;
+			$richsync .= '<' . $formattedTime . '>' . (
+				(env('MINILYRICS_COMPATIBLE', false) && chr(41) === $w) ?
+				' <' . $formattedTime . '>' :
+				'') . PHP_EOL;
 			$prevtime = $line['te'];
 			if ($idx === count($lrc) - 1)
 				$richsync .= '[' . parent::formatTime($line['te'] + 0.01) . ']' . PHP_EOL;

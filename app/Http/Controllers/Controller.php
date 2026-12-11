@@ -10,7 +10,7 @@ use JsonException;
 abstract class Controller
 {
 	protected const APP_HEADER =
-	['User-Agent' => 'LRCSearch/1.1 (https://github.com/andrechris24/lyrics-searcher)'];
+	['User-Agent' => 'LRCSearch/1.2 (https://github.com/andrechris24/lyrics-searcher)'];
 	protected static string $paxsenix_url = "https://api.paxsenix.org/";
 	protected static string $lyrically_url = "https://lyrics.paxsenix.org/";
 	public const blacklistedTokens = [
